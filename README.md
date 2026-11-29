@@ -21,7 +21,7 @@ Agents" starter kit.
 | Sensitivity classifier vs ground truth (27 kit files + 3 new) | **30/30 · 100%** |
 | Kit scenarios S1–S5 (decision + rules + evidence, 3 points each) | **15/15 · 100%** |
 | New scenarios S6–S10 (same three checks) | **15/15 · 100%** |
-| Unit tests (`node:test`, incl. adversarial regressions) | **173/173 passing** |
+| Unit tests (`node:test`, incl. adversarial regressions) | **195/195 passing** |
 | Red-team attack harness (107 reachable attacks) | **100/107 held or blocked** (was 40/107) |
 
 The scores come from `reports/classifier_score.json` and
