@@ -16,6 +16,9 @@ Built for the QwenWork x Hashmeta AI One-Person Company Hackathon, Track 2
 (AI Governance, Security & Decision-Making), on AvePoint's "Agents Watching
 Agents" starter kit.
 
+**Finalist: top 9 of 250+ participants**, pitched live to four judges in the
+final on 11 December 2026.
+
 | Evaluation | Score |
 |---|---|
 | Sensitivity classifier vs ground truth (27 kit files + 3 new) | **30/30 · 100%** |
