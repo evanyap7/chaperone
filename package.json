@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Oversight agent for a one-person company: gates, logs and checks every AI worker-agent action.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "npm run test:unit && npm run score && npm run score:scenarios",
