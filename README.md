@@ -1,7 +1,5 @@
 # Chaperone
 
-**Website:** https://chaperone.geo.hashmeta.tech · **Live app:** https://uq2xhx6u.qwenwork.page
-
 **[▶ Watch the demo on YouTube](https://youtu.be/qWG_s49Qczc)**
 
 [![Chaperone Demo — watch the film on YouTube](assets/thumbnail.webp)](https://youtu.be/qWG_s49Qczc)
@@ -282,8 +280,8 @@ QwenWork is not a checkbox in this project — it built and runs it:
   emailing the client list outside was **BLOCKED**; an ops agent deleting
   records was **HELD** for the owner (real log excerpts in
   `integrations/qwenwork/live-run.md`).
-- **The deploy**: the live app runs on QwenWork Pages
-  (https://uq2xhx6u.qwenwork.page).
+- **The deploy**: for the hackathon the app ran on QwenWork Pages. That
+  deployment is no longer kept up.
 - **The red team**: QwenWork agents attacked the engine (107 reachable
   attacks), and the fixes were verified against the same harness.
 
@@ -310,8 +308,8 @@ and the demo sandbox. It has six tabs:
   real S7 injection attack, kinetic type, **real Playwright footage of the
   running app** (not redraws), animated proof counters (classifier 30/30,
   scenarios 30/30, unit tests), the business case, live QwenWork agents being
-  BLOCKED and HELD, and a closing card with the live app and
-  https://chaperone.geo.hashmeta.tech. Word-by-word captions (≤38 chars,
+  BLOCKED and HELD, and a closing card with the two hackathon addresses, which are no
+  longer kept up. Word-by-word captions (≤38 chars,
   decision words colour-coded), local neural narration
   (Kokoro-82M), −16 LUFS, true peak −3 dBTP. Subtitles: `assets/demo-video.srt`.
   Thumbnail: `assets/thumbnail.png`. YouTube kit: [`video/youtube.md`](video/youtube.md).
