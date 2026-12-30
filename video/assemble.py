@@ -107,7 +107,6 @@ def main():
     audio = os.path.join(work, 'mix_norm.wav')
     js = mix.duck_and_normalize(M['voice'], os.path.join(HERE, 'music.mp3'), TOTAL, audio)
 
-    # ---- mux --------------------------------------------------------------------
     os.makedirs(os.path.dirname(out), exist_ok=True)
     mix.mux(silent, audio, out)
     print('wrote', out, f'| duration {mix.duration(out):.2f}s | pre-norm {js["input_i"]} LUFS')

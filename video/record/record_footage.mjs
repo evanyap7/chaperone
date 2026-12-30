@@ -232,7 +232,7 @@ async function ids() {
   };
 }
 
-// --- in-page rect helpers (CSS px) ------------------------------------------
+// In-page rects, in CSS px.
 const RECT_FN = `
   window.__rect = (sel) => { const el = document.querySelector(sel); if (!el) return null; const b = el.getBoundingClientRect(); return [b.x, b.y, b.x + b.width, b.y + b.height]; };
   window.__rectEl = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return [b.x, b.y, b.x + b.width, b.y + b.height]; };
@@ -474,7 +474,7 @@ async function steppedBeat(beat, keySpecs, stepDefs, { extraRight = 0, transitio
   };
 }
 
-// --- target measurement (viewport device px at the current scroll) ----------
+// Viewport device px at the current scroll.
 async function measureTargets(beat) {
   const id = await ids();
   const t = {};
@@ -545,7 +545,6 @@ async function measureTargets(beat) {
   return t;
 }
 
-// --- shared beat choreography ------------------------------------------------
 // Short key UI: one static band contains everything.
 async function staticBeat(beat, uiSels, { hold = 6800, prefer, extraRight = 0, choreo, align = 'top' } = {}) {
   const g = await geom();
@@ -955,7 +954,6 @@ BEAT_FNS.briefing = async () => {
   ], { hold: 7000 });
 };
 
-// --- hashmeta landing page ----------------------------------------------------
 async function recordHashmeta() {
   const beat = 'hashmeta-site';
   console.log('recording beat:', beat, HASHMETA_URL);
@@ -998,7 +996,6 @@ async function recordHashmeta() {
   encodeBeat(beat);
 }
 
-// --- capture / encode ---------------------------------------------------------
 function startCapture(beat) {
   cap.dir = path.join(RAW, beat);
   fs.mkdirSync(cap.dir, { recursive: true });
@@ -1078,7 +1075,6 @@ function encodeBeat(beat) {
   if (!clean) console.error(dec.stderr);
 }
 
-// --- verification -------------------------------------------------------------
 const inside = (r, band, tol = 2) => r && r[0] >= band[0] - tol && r[1] >= band[1] - tol && r[2] <= band[2] + tol && r[3] <= band[3] + tol;
 
 function drawBoxes(band, targets) {

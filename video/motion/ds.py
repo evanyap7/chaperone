@@ -56,7 +56,6 @@ STATUS = {  # name -> (fg, bg, border)
     'fabricated': (FAB_FG, FAB_BG, FAB_BORDER), 'regulated': (REG_FG, REG_BG, REG_BORDER),
 }
 
-# ---- motion tokens ------------------------------------------------------------
 DUR_FAST, DUR_BASE, DUR_SLOW, DUR_STAGGER = 0.120, 0.200, 0.350, 0.060
 
 def ease_out_cubic(x):
@@ -84,7 +83,6 @@ def mix(c1, c2, p):
 def rgba(c, a=255):
     return (c[0], c[1], c[2], int(round(a)))
 
-# ---- fonts ---------------------------------------------------------------------
 _FAMILIES = {'heading': 'Lexend.ttf', 'body': 'SourceSans3.ttf',
              'body_it': 'SourceSans3-Italic.ttf', 'mono': 'JetBrainsMono.ttf'}
 _fonts = {}
@@ -127,7 +125,6 @@ def wrap(d, text, f, maxw):
         lines.append(cur)
     return lines
 
-# ---- compositing helpers ---------------------------------------------------------
 def fade_layer(base, draw_fn, alpha, box=None):
     """Run draw_fn(ImageDraw on a transparent layer) and paste it at `alpha` 0..1.
 
@@ -164,7 +161,6 @@ def rotated_text_layer(base, cxy, s, f, fill, angle, alpha=1.0, stroke=0, stroke
         layer.putalpha(a)
     base.alpha_composite(layer, (int(cxy[0] - layer.width / 2), int(cxy[1] - layer.height / 2)))
 
-# ---- primitives -------------------------------------------------------------------
 def card(d, box, fill=SURFACE, border=BORDER, radius=14, width=1, alpha=1.0):
     """Flat card: surface + hairline border, --radius-lg. No shadow (flat design)."""
     if alpha >= 0.999:
@@ -429,7 +425,6 @@ def caption_pill_image(text):
         y += lh
     return img
 
-# ---- shared segment chrome -----------------------------------------------------------
 def light_bg():
     img = Image.new('RGBA', (W, H), rgba(BG, 255))
     return img

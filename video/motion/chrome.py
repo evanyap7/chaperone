@@ -40,7 +40,6 @@ TAB_KEYS = {'today': 'Today', 'log': 'Log', 'facts': 'Facts',
             'queue': 'Queue', 'lineage': 'Lineage', 'score': 'Score'}
 
 
-# --------------------------------------------------------------------------- data
 def load_segments():
     """Merge the creative script with the measured audio timing (authoritative starts)."""
     script = json.load(open(SCRIPT))
@@ -96,7 +95,6 @@ def load_scores():
     return out
 
 
-# ----------------------------------------------------------------------- captions
 _cap_layers = {}
 
 
@@ -147,7 +145,6 @@ def caption_at(cues, t):
     return None, 0.0
 
 
-# ------------------------------------------------------------------- dark backdrop
 _dark_bg_cache = {}
 
 
@@ -207,7 +204,6 @@ def dark_backdrop(kind='title', vignette=0.0):
     return base.copy()
 
 
-# -------------------------------------------------------------------- app window
 def _flat_cursor(base, xy, press=0.0, alpha=1.0):
     """Flat pointer cursor; `press` 0..1 squashes it slightly + draws a click ripple."""
     if alpha <= 0.003:
@@ -248,7 +244,6 @@ def app_window(base, t, active_tab, t0=0.0, url='uq2xhx6u.qwenwork.page', live=T
                   radius=20, width=2, alpha=p)
     d = ImageDraw.Draw(base)
 
-    # ---- title bar -------------------------------------------------------
     tb_h = 58
     tb_y = y0
     d.rounded_rectangle([x0, tb_y, x1, tb_y + tb_h + 18], radius=20, fill=ds.rgba(ds.SUNKEN, 255))
@@ -278,7 +273,6 @@ def app_window(base, t, active_tab, t0=0.0, url='uq2xhx6u.qwenwork.page', live=T
                fill=ds.rgba(ds.DONE_FG, 255))
     d.text((chip_x0 + 86, tb_y + 21), url, font=f_url, fill=ds.rgba(ds.INK2, 255))
 
-    # ---- tab strip -------------------------------------------------------
     tab_y = tb_y + tb_h + 18
     tab_h = 60
     d.line([x0, tab_y + tab_h, x1, tab_y + tab_h], fill=ds.rgba(ds.BORDER, 255), width=2)
@@ -368,7 +362,6 @@ def footer_note(base, text, dark=False, alpha=1.0):
     d.text((120, 985), text, font=f, fill=ds.rgba(col, int(235 * alpha)))
 
 
-# ---------------------------------------------------------------- small widgets
 def stat_tile(base, box, value, label, t, t0=0.0, accent=None, count=False,
               vfmt='{:,.0f}', valign='center'):
     """A metric tile: big Lexend number + small label. Optional deterministic count-up."""
@@ -393,7 +386,6 @@ def stat_tile(base, box, value, label, t, t0=0.0, accent=None, count=False,
     else:
         shown = str(value)
     fv = ds.font('heading', 700, 66)
-    # shrink to fit
     while d.textlength(shown, font=fv) > (x1 - x0 - 56) and fv.size > 30:
         fv = ds.font('heading', 700, fv.size - 4)
     vw = d.textlength(shown, font=fv)

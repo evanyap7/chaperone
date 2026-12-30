@@ -67,7 +67,6 @@ script = json.load(open(SCRIPT))
 timing = json.load(open(os.path.join(WORK, 'timing.json')))
 tseg = {r['id']: r for r in timing['segments']}
 
-# ---------------------------------------------------------------- whisper ASR
 def load_model():
     pat = os.path.expanduser('~/.cache/huggingface/hub/models--Systran--faster-whisper-small.en/snapshots/*')
     snaps = [p for p in glob.glob(pat) if os.path.exists(os.path.join(p, 'model.bin'))]
@@ -102,7 +101,6 @@ else:
     json.dump(asr, open(cache, 'w'))
     print(f'  {len(asr)} whisper words')
 
-# ---------------------------------------------------------------- normalisation
 ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
         'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
         'seventeen', 'eighteen', 'nineteen']
@@ -274,7 +272,6 @@ def script_words(seg):
         w['sub0'], w['subn'] = a, b
     return words, subs
 
-# ---------------------------------------------------------------- alignment
 def align_segment(seg, words, subs):
     ts = tseg[seg['id']]
     lo = ts['audio_offset'] - 0.20
@@ -432,7 +429,6 @@ def word_color(text):
     t = re.sub(r'[^a-z]', '', text.lower())
     return DECISION.get(t)
 
-# ---------------------------------------------------------------- cue chunking
 CONJ = {'and', 'but', 'or', 'so', 'because', 'when', 'then', 'that', 'which', 'while'}
 DANGLE = {'a', 'an', 'the', 'to', 'of', 'for', 'in', 'on', 'at', 'with', 'by', 'from',
           'and', 'or', 'but', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
@@ -625,7 +621,6 @@ def chunk_cues(words):
         out.append(lines)
     return out
 
-# ---------------------------------------------------------------- build all
 all_words, cues_out = [], []
 drifts, bounds, n_matched, n_total = [], [], 0, 0
 for seg in script['segments']:
@@ -705,7 +700,6 @@ for co in cues_out:
 for i, w in enumerate(all_words):
     w['png'] = f'w{i:03d}.png'
 
-# ---------------------------------------------------------------- captions.json
 max_drift = max(drifts + bounds) if (drifts or bounds) else 0.0
 style = {'font': 'Source Sans 3', 'weight': 600, 'size': FONT_SIZE,
          'decision_font': 'Lexend', 'decision_weight': 600,
@@ -727,7 +721,6 @@ json.dump({'style': style,
           open(os.path.join(HERE, 'captions.json'), 'w'), indent=1)
 json.dump(timing, open(os.path.join(WORK, 'timing.json'), 'w'), indent=2)
 
-# ---------------------------------------------------------------- ASS
 def cue_tokens(co):
     """Visual tokens for a cue: one per non-empty display word; a number run's
     digit token spans all member words (first..last) so the underline tracks
@@ -785,7 +778,6 @@ with open(os.path.join(HERE, 'captions.ass'), 'w') as f:
                 first_in_line = False
             f.write(f'Dialogue: 0,{ass_t(a)},{ass_t(b)},Cap,,0,0,0,,{{\\r}}' + ''.join(parts) + '\n')
 
-# ---------------------------------------------------------------- SRT
 def srt_t(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
     ms = int(round((s - int(s)) * 1000)); s = int(s)
@@ -799,7 +791,6 @@ for i, co in enumerate(cues_out, 1):
 open(os.path.join(HERE, 'captions.srt'), 'w').write(srt)
 open(os.environ.get('CHAP_SRT') or os.path.join(VIDEO, '..', 'assets', 'demo-video.srt'), 'w').write(srt)
 
-# ---------------------------------------------------------------- PNGs
 body = ImageFont.truetype(os.path.join(FONTS, 'SourceSans3.ttf'), FONT_SIZE)
 body.set_variation_by_axes([600])
 dec = ImageFont.truetype(os.path.join(FONTS, 'Lexend.ttf'), FONT_SIZE)
@@ -850,7 +841,6 @@ for co in cues_out:
     for i, w in enumerate(co['words']):
         render_state(co, i, os.path.join(PNG_DIR, w['png']))
 
-# ---------------------------------------------------------------- report
 long_lines = [t for co in cues_out for t in co['lines'] if len(t) > MAX_CHARS]
 dec_words = [w['text'] for w in all_words if w['color']]
 print(f'{len(cues_out)} cues, {len(all_words)} words, {len(all_words)} word-state PNGs')

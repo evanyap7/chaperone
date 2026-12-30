@@ -53,17 +53,14 @@ const deny = page.locator('.btn-deny').first();
 if (await deny.count()) { await deny.click(); await sleep(2000); }
 await shot(page, '06_denied');
 
-// Fact-check.
 await page.click('button[data-tab="facts"]');
 await sleep(3200);
 await shot(page, '07_facts');
 
-// Lineage.
 await page.click('button[data-tab="lineage"]');
 await sleep(3000);
 await shot(page, '08_lineage');
 
-// Scorecard.
 await page.click('button[data-tab="score"]');
 await sleep(3500);
 await shot(page, '09_score');
