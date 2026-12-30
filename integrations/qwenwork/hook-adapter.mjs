@@ -27,7 +27,7 @@
 // Flags:
 //   --in-process     skip HTTP; run the exact /api/hook handler against a fresh
 //                    in-memory Chaperone/Store. Used to prove the adapter
-//                    end-to-end before the orchestrator mounts /api/hook.
+//                    end-to-end.
 //   --claude-output  emit the hookSpecificOutput form.
 import { mapToolToEnvelope } from './mapper.mjs';
 import { createHookHandler } from './hook-handler.js';

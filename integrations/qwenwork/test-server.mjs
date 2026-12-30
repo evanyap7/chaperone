@@ -1,5 +1,5 @@
-// Local HTTP harness for the /api/hook handler — used by tests and the live
-// adapter demo BEFORE the orchestrator mounts the handler in src/app.js.
+// Local HTTP harness for the /api/hook handler, used by tests and the live
+// adapter demo.
 // It mounts the exact same createHookHandler behind the same owner-token +
 // Origin checks as /api/queue/decide, on its own port, with an in-memory store.
 // This file never edits src/; it only imports it.
