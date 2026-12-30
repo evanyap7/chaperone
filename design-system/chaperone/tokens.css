@@ -10,7 +10,6 @@
 :root {
   color-scheme: light;
 
-  /* ---------- colour · core surfaces & ink ---------- */
   --color-bg: #F8FAFC;              /* page background                                   */
   --color-surface: #FFFFFF;         /* cards, header, rows, inputs                       */
   --color-surface-sunken: #E8ECF1;  /* recessed fills: code chips, neutral badges, hovers */
@@ -21,7 +20,6 @@
   --color-ink-muted: #475569;       /* tertiary/meta text — 7.24:1 on --color-bg          */
   --color-inverse: #FFFFFF;         /* text on dark fills                                 */
 
-  /* ---------- colour · brand & interaction ---------- */
   --color-accent: #0369A1;          /* links, active tab indicator, focus ring — 5.93:1 on white */
   --color-accent-strong: #075985;   /* accent hover / accent-tinted text                    */
   --color-accent-tint: #E1F1FC;     /* accent background wash (progress strip, held status) */
@@ -83,12 +81,10 @@
   --color-level-regulated: #3730A3;       /* 9.93:1 on white */
   --color-level-regulated-bg: #E7E8FB;
 
-  /* ---------- typography · families ---------- */
   --font-heading: "Lexend", "Source Sans 3", system-ui, -apple-system, sans-serif;
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* ---------- typography · modular scale (base 16px) ---------- */
   --text-xs: 0.75rem;      /* 12px — meta labels, badge numerals, fine print */
   --text-sm: 0.875rem;     /* 14px — pills, table cells, secondary text      */
   --text-base: 1rem;       /* 16px — body copy, buttons, inputs, log actions  */
@@ -97,25 +93,21 @@
   --text-xl: 2rem;         /* 32px — page h1, greeting headline               */
   --text-metric: 2.5rem;   /* 40px — stat-card hero numbers                   */
 
-  /* ---------- typography · weights ---------- */
   --font-regular: 400;
   --font-medium: 500;
   --font-semibold: 600;
   --font-bold: 700;
 
-  /* ---------- typography · line heights ---------- */
   --leading-tight: 1.15;    /* metric numbers, h1        */
   --leading-heading: 1.25;  /* h2, h3                    */
   --leading-snug: 1.4;      /* small text, pills, tables */
   --leading-body: 1.5;      /* body copy                 */
 
-  /* ---------- typography · letter spacing ---------- */
   --tracking-tight: -0.015em;  /* display sizes ≥ 24px */
   --tracking-normal: 0em;
   --tracking-wide: 0.02em;     /* 12px meta labels     */
   --tracking-caps: 0.06em;     /* uppercase overlines  */
 
-  /* ---------- spacing scale ---------- */
   --space-2xs: 2px;
   --space-xs: 4px;
   --space-sm: 8px;
@@ -126,21 +118,18 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
 
-  /* ---------- layout ---------- */
-  --container-max: 1240px;   /* keeps existing --maxw value */
+  --container-max: 1240px;
   --gutter: 32px;            /* ≥ 1024px */
   --gutter-sm: 16px;         /* < 768px  */
   --measure: 70ch;           /* max prose line length */
   --target-min: 44px;        /* minimum hit area for primary controls */
   --sidebar-width: 380px;    /* Today's briefing right column at ≥ 1024px */
 
-  /* ---------- radii ---------- */
   --radius-sm: 6px;     /* chips, small controls        */
   --radius-md: 10px;    /* buttons, inputs, disclosures */
   --radius-lg: 14px;    /* cards, rows containers       */
   --radius-pill: 999px; /* status pills, badges         */
 
-  /* ---------- borders ---------- */
   --border-w: 1px;
   --border-w-strong: 1.5px;
 
@@ -148,7 +137,6 @@
   --elevation-1: 0 1px 2px rgba(15, 23, 42, 0.06);   /* cards, row containers */
   --elevation-2: 0 4px 12px rgba(15, 23, 42, 0.10);  /* sticky header, toasts */
 
-  /* ---------- motion ---------- */
   --duration-fast: 120ms;    /* hover, press, colour changes        */
   --duration-base: 200ms;    /* chevron rotate, disclosure, tab ink */
   --duration-slow: 350ms;    /* list-item entrance (300–450ms band) */
@@ -157,19 +145,13 @@
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);   /* power2.out-class, entrances */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);  /* state changes, hovers       */
 
-  /* ---------- focus ---------- */
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
-  /* ---------- z-index ---------- */
   --z-header: 20;
   --z-toast: 40;
   --z-skip: 50;
 }
-
-/* ============================================================================
-   BASE RESETS
-   ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
 
