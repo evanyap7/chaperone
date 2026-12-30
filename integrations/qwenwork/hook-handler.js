@@ -13,14 +13,6 @@
 //   BLOCK             -> {decision: "deny",  reason: owner_line}
 //   malformed input   -> {decision: "deny",  reason: "fail closed: ..."}
 //
-// Mounting in src/app.js is 5 lines (the orchestrator adds this after TASK 0):
-//
-//   import { createHookHandler } from '../integrations/qwenwork/hook-handler.js';
-//   const hook = createHookHandler({ chaperone, store });
-//   '/api/hook': {
-//     POST: async (req, res) => { requireOwner(req); return json(res, 200, await hook(await readJsonBody(req))); },
-//   },
-//
 // guardWrite already applies to every POST route in createApp's handle().
 import { mapToolToEnvelope } from './mapper.mjs';
 
