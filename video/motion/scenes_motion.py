@@ -20,7 +20,6 @@ AGENTS = [('Marketing', 'person'), ('Sales', 'arrow'), ('Ops', 'shield'),
 VERBS = ['send', 'pay', 'publish', 'delete', 'sign']
 
 
-# --------------------------------------------------------------------- widgets
 def worker_chip(base, cxy, name, icon, t, t0, checked=False, w=250, h=84,
                 fg=None, bg=None, bd=None):
     """A flat agent chip with icon + name; optionally ticks a check when 'named'."""

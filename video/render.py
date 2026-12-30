@@ -156,7 +156,6 @@ def render(seg, idx):
         d.text((140, y), ln, font=sf, fill=SOFT); y += 64
     return img
 
-# ---- narration -------------------------------------------------------------
 voice, slides = [], []
 for i, seg in enumerate(SEGS):
     y, marks = tts.synth(seg['say'])

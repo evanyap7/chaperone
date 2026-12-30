@@ -15,7 +15,6 @@ import ds
 W, H = ds.W, ds.H
 
 
-# --------------------------------------------------------------------- widgets
 def button(base, box, label, kind='accent', alpha=1.0, pressed=0.0, icon=None):
     x0, y0, x1, y1 = [int(v) for v in box]
     if alpha <= 0.003:

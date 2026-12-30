@@ -58,7 +58,6 @@ STAMP_WORDS = {'allow': 'ALLOW', 'hold': 'HOLD', 'block': 'BLOCK', 'stopped': 'S
 STAMP_SUB = {'allow': 'ALLOW', 'hold': 'HOLD_FOR_APPROVAL', 'block': 'BLOCK', 'stopped': 'BLOCK'}
 
 
-# ------------------------------------------------------------------ stamps
 def decision_stamp(base, cxy, kind, t, t0, size=56, angle=-7, subscript=None,
                    exit_t=None, pad=30):
     """Slam-in decision stamp: scale 1.6->1.0 over 7 frames, rotation settles.
@@ -117,7 +116,6 @@ def decision_stamp(base, cxy, kind, t, t0, size=56, angle=-7, subscript=None,
     return bbox
 
 
-# ------------------------------------------------------------------ highlight
 def _rr_perimeter(box, r, n=7):
     x0, y0, x1, y1 = box
     r = min(r, (x1 - x0) / 2, (y1 - y0) / 2)
@@ -181,7 +179,6 @@ def highlight_box(base, box, t, t0, color=None, label=None, draw_dur=0.35,
                      fg=ds.ON_DARK, bg=ds.INK, border=color)
 
 
-# ------------------------------------------------------------------ footage
 _manifest_cache = None
 
 
@@ -379,7 +376,6 @@ def get_frame(beat, t_local, directory=None, manifest=None, window=None, seg_dur
     return img, True
 
 
-# ------------------------------------------------------------------ cursor mask
 # The raw OS arrow/hand captured in the recordings is replaced with a designed
 # branded pointer. Round-8 P3-4: ONE pointer language across the whole film —
 # the same INK fill + white outline as the MG cursor (chrome._flat_cursor),
@@ -528,7 +524,6 @@ def footage_mapper(box, t, dur, push=0.06):
     return m
 
 
-# ------------------------------------------------------------------ DPR2 rects
 _rects_cache = None
 _notes_cache = None
 
@@ -725,7 +720,6 @@ def rect_mapper(box, t, dur, crop, src_size, push=0.06, fit='cover'):
     return m
 
 
-# ------------------------------------------------------------------ flow diagram
 def flow_diagram(base, box, t, t0, decision, agent_label='Agent',
                  world_label='Outside world', stamp_size=30):
     """agent -> gate -> world row. Animated dashes + a travelling pulse.
@@ -799,7 +793,6 @@ def flow_diagram(base, box, t, t0, decision, agent_label='Agent',
                    subscript=None)
 
 
-# ------------------------------------------------------------------ S8 maths
 def s8_maths(base, box, t, t0):
     """750 + 750 = 1,500 > 1,000 — chips slide in on the spoken sums, the total
     SNAPS straight to 1,500 (scale-pop, no transient wrong value), limit flip, HOLD.
@@ -922,7 +915,6 @@ def s8_maths(base, box, t, t0):
                    size=60, subscript=None)
 
 
-# ------------------------------------------------------------------ counters
 def counter(base, cxy, value, t, t0, dur=1.2, size=110, denom=None, label=None,
             sub=None, color=None, snap=False, prefill=None):
     """Ease-out count-up with tabular mono digits; lands exactly on `value`.
@@ -982,7 +974,6 @@ def counter(base, cxy, value, t, t0, dur=1.2, size=110, denom=None, label=None,
                fill=ds.rgba(ds.ON_DARK_2, int(255 * pre_a)))
 
 
-# ------------------------------------------------------------------ chapter bar
 _CHAPTER_ABBREV = {'LIVE DEMO': 'DEMO', 'QWENWORK': 'QWEN', 'BUSINESS': 'BIZ',
                    'PROBLEM': 'PROB', 'HOOK': 'HOOK', 'PROOF': 'PROOF', 'CTA': 'CTA'}
 
@@ -1027,7 +1018,6 @@ def chapter_bar(base, t_global, chapters, total):
             d.rectangle([int(lx), 46, int(lx + lw), 49], fill=ds.rgba(ds.ACCENT, 255))
 
 
-# ------------------------------------------------------------------ kinetic type
 def kinetic_line(base, cxy, text, t, t0, size=88, color=None, stagger=0.06,
                  maxw=None, align='center', weight=700, line_gap=1.22):
     """Word-stagger slide-up reveal (18 px, 0.35 s each). Returns bottom y."""
