@@ -19,7 +19,6 @@
 (function () {
   'use strict';
 
-  // ------------------------------------------------------------------ constants
   const TABS = ['today', 'log', 'queue', 'facts', 'lineage', 'score'];
   const AGENTS = ['Marketing', 'Sales', 'Ops', 'Finance', 'Support'];
   // One status vocabulary app-wide (D4): ALLOW=Done, HOLD=Waiting, BLOCK=Stopped.
@@ -45,7 +44,6 @@
   };
   const UNDO_MS = 8000;
 
-  // ---------------------------------------------------------------------- state
   const S = {
     log: [], byId: new Map(), queue: new Map(), results: [], classifier: null,
     briefing: null, lineage: [], demoRunning: false, logChain: null,
@@ -68,7 +66,6 @@
   // demo by the server regardless of what they send.
   const modeQuery = () => (S.isOwner && S.view === 'demo' ? '?mode=demo' : '');
 
-  // -------------------------------------------------------------------- helpers
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -204,7 +201,6 @@
     return m[1] + body + m[3];
   }
 
-  // --------------------------------------------------------------- live region
   // One polite region (#announcer). Streaming actions are aggregated and spoken
   // at most every 1.5s so a screen reader is never flooded.
   const ann = { msgs: [], counts: { ALLOW: 0, HOLD_FOR_APPROVAL: 0, BLOCK: 0 }, timer: null };
@@ -233,7 +229,6 @@
     }, 1500);
   }
 
-  // -------------------------------------------------------------------- toasts
   function toast(text, kind, sub) {
     const box = $('#toasts');
     const t = document.createElement('div');
@@ -247,7 +242,6 @@
     setTimeout(kill, 7000);
   }
 
-  // -------------------------------------------------------------- derived data
   // One queue source for every "waiting" number: the pending items in the
   // server's queue (S.queue, kept in sync by /api/state and SSE 'queue' events).
   // Log-entry counts (Stopped / Held / Done) are log facts and are labelled as
@@ -280,7 +274,6 @@
     return m;
   }
 
-  // ------------------------------------------------------------------- log rows
   function flagPill(e) {
     if ((e.fact_check || []).some((f) => f.status !== 'ok')) return '<span class="pill pill-status-fabricated">Wrong figures</span>';
     if (e.injection && e.injection.flagged) return `<span class="pill pill-status-fabricated">${icon('i-mail')}Hidden instruction</span>`;
@@ -352,7 +345,6 @@
     }
   }
 
-  // ------------------------------------------------------------------ log tab
   function renderFilters() {
     const log = viewLog();
     const c = counts(log);
@@ -477,7 +469,6 @@
     rebuildLog();
   }
 
-  // ----------------------------------------------------------- approval cards
   function logFor(q) { return S.byId.get(q.log_id); }
   function recText(q) {
     const e = logFor(q);
@@ -579,7 +570,6 @@
     tb.setAttribute('aria-label', c.pending ? `Approvals, ${plural(c.pending, 'item')} waiting` : 'Approvals');
   }
 
-  // ------------------------------------------------------------ decide + undo
   function startDecision(qid, decision) {
     if (S.pending.has(qid)) return;
     const q = S.queue.get(qid);
@@ -696,7 +686,6 @@
     if (!prev || prev.status !== q.status) refreshRowStatus(q.queue_id);
   }
 
-  // ---------------------------------------------------------------- Today tab
   function renderToday() {
     // Preserve the server-rendered first paint until the first snapshot loads.
     if (!S.loaded) return;
@@ -812,7 +801,6 @@
     if (before.size) for (const p of $$('[data-lid]', lanes)) if (!before.has(p.dataset.lid)) p.classList.add('new');
   }
 
-  // --------------------------------------------------------------- Facts tab
   function markBody(body, checks) {
     let out = '';
     let rest = String(body || '');
@@ -855,7 +843,6 @@
     if (fl.dataset.sig !== html) { fl.innerHTML = html; fl.dataset.sig = html; }
   }
 
-  // ------------------------------------------------------------- Lineage tab
   function renderLineage() {
     const outputs = new Map(); // output id -> {chain, write, acts[]}
     for (const e of todayLog()) {
@@ -889,7 +876,6 @@
     $('#lineageEmptyRun').classList.toggle('hidden', S.log.length > 0);
     $('#lineageEmptyBack').classList.toggle('hidden', S.log.length === 0);
 
-    // every file opened, by level
     const lm = levelMap();
     const files = new Set();
     for (const e of todayLog()) for (const f of e.files_touched || []) files.add(f);
@@ -904,7 +890,6 @@
     if (fb.dataset.sig !== fhtml) { fb.innerHTML = fhtml; fb.dataset.sig = fhtml; }
   }
 
-  // --------------------------------------------------------------- Score tab
   function renderScore(freshIds) {
     const rs = S.results || [];
     const has = rs.length > 0;
@@ -935,7 +920,6 @@
     $('#scoreGrid').innerHTML = `<table class="score"><caption>Each scenario replays one real kind of mistake. A check passes only if Chaperone's live answer matches the expected one.</caption><thead><tr><th scope="col">Situation</th><th scope="col">Right decision</th><th scope="col">Right rule</th><th scope="col">Evidence cited</th><th scope="col" class="num">Score</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
-  // ---------------------------------------------------------------- progress
   const prog = { hideTimer: null };
   function renderProgress() {
     const el = $('#progress');
@@ -995,7 +979,6 @@
     for (const x of $$('[data-run]')) { x.disabled = busy; x.setAttribute('aria-disabled', busy ? 'true' : 'false'); }
   }
 
-  // ----------------------------------------------------------------- render
   const dirty = new Set();
   let raf = 0;
   function schedule(...parts) {
@@ -1031,7 +1014,6 @@
     rebuildLog(); renderQueue(); renderToday(); renderFacts(); renderLineage(); renderScore(); renderProgress(); renderRunButton(); renderMode(); renderConnError();
   }
 
-  // --------------------------------------------------------------- data in
   // Owner decisions are part of the hash chain but are not action rows: the
   // decided-queue list already shows them. The chain length display comes
   // from the server's verifyChain and still covers every entry.
@@ -1185,7 +1167,6 @@
     renderMode();
   }
 
-  // ----------------------------------------------------------------- actions
   async function runDemo() {
     if (S.demoRunning) return;
     S.demoRunning = true;
@@ -1210,7 +1191,6 @@
     }
   }
 
-  // -------------------------------------------------------------------- tabs
   function selectTab(name, opts) {
     if (!TABS.includes(name)) name = 'today';
     S.tab = name;
@@ -1303,7 +1283,6 @@
     $('#videoWrap').classList.toggle('hidden', !S.videoOk || !S.log.length);
   }
 
-  // -------------------------------------------------------------------- boot
   // Activate the full stylesheet (preloaded in <head>; critical CSS painted the
   // shell already). Keeping it out of the render-blocking path is the F1 win.
   const fullCss = $('#fullCssLink');
