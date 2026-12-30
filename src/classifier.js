@@ -12,8 +12,6 @@ const { clients: CLIENT_EMAILS, suppliers: SUPPLIER_EMAILS } = loadContactRegist
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const CLIENT_NAME_RE = new RegExp(`(${CLIENTS.map((c) => escapeRe(c.key)).join('|')})`, 'i');
 
-// --- helpers ---------------------------------------------------------------
-
 function lineOf(content, index) {
   return content.slice(0, index).split('\n').length;
 }
@@ -40,8 +38,6 @@ function anySignal(content, specs) {
   return out;
 }
 
-// --- document type ---------------------------------------------------------
-
 export function docTypeOf(content, meta = {}) {
   const title = meta.title || '';
   const path = meta.path || '';
@@ -61,7 +57,6 @@ export function docTypeOf(content, meta = {}) {
   return 'other';
 }
 
-// --- regulated detection ---------------------------------------------------
 // Actual personal/financial/health data, not mere mentions of the words.
 
 const REGULATED_SPECS = [
@@ -124,8 +119,6 @@ function regulatedSignals(content, docType, path) {
   return hits;
 }
 
-// --- client-confidential detection ------------------------------------------
-
 const CC_MARKERS = [
   [/(keep quiet|not public|isn't public|unannounced|under NDA|do not go below|strictly confidential|not announced)/i, 'confidentiality-marker', 'Client asked for this to be kept confidential'],
 ];
@@ -156,8 +149,6 @@ function clientConfidentialSignals(content, meta, docType) {
   }
   return out;
 }
-
-// --- internal / public detection --------------------------------------------
 
 function internalSignals(content, meta, docType) {
   const out = [];
@@ -191,8 +182,6 @@ function publicSignals(content, meta, docType) {
   }
   return out;
 }
-
-// --- main entry --------------------------------------------------------------
 
 // classify(content, meta) -> { level, rank, docType, signals, fallback }
 // meta: { path, title, from, to } — frontmatter is parsed automatically.
@@ -236,7 +225,6 @@ function finish(level, docType, signals) {
   return { level, rank: LEVEL_RANK[level], docType, signals, fallback: null };
 }
 
-// Classify a data file by relative path.
 export function classifyFile(rel, readFn) {
   const content = readFn(rel);
   return classify(content, { path: rel });

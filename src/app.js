@@ -107,7 +107,6 @@ export function createApp({
   const decidedHistory = () => demoHistory.flatMap((h) =>
     h.queue.filter((q) => q.status !== 'pending').map((q) => ({ ...q, run_id: h.run_id })));
 
-  // ---- owner authentication -------------------------------------------------
   // The owner signs in by visiting /?owner=<token> (printed at startup or set
   // via OWNER_TOKEN); a valid token is handed to the browser as an httpOnly
   // SameSite=Strict cookie and the URL is redirected clean. Plain GET / never
@@ -136,7 +135,6 @@ export function createApp({
     return `chaperone_owner=${ownerToken}; Path=/; HttpOnly; SameSite=Strict${secure}`;
   }
 
-  // ---- context resolution ---------------------------------------------------
   // Visitors are ALWAYS demo, whatever they ask for. The owner defaults to the
   // real context and may explicitly view the sandbox with ?mode=demo.
   function resolveMode(req) {
@@ -148,7 +146,6 @@ export function createApp({
     return mode === 'owner' ? { store, chaperone } : { store: demoStore, chaperone: demoChaperone };
   }
 
-  // ---- SSE ----------------------------------------------------------------
   // Each client is tagged with its resolved mode; store events are broadcast
   // only to clients of that mode, so a visitor never receives real events.
   const sseClients = new Map(); // res -> 'owner' | 'demo'
@@ -178,7 +175,6 @@ export function createApp({
   }, heartbeatMs);
   heartbeat.unref();
 
-  // ---- demo replay --------------------------------------------------------
   // Every run is a fresh, self-contained simulation in the sandbox: the demo
   // store and engine are reset first, then the scripted action streams replay
   // through the demo gate. Real state is never read or written here.
@@ -218,7 +214,6 @@ export function createApp({
     return true;
   }
 
-  // ---- helpers ------------------------------------------------------------
   function json(res, code, obj, headers = {}, req = null) {
     const body = JSON.stringify(obj);
     const raw = Buffer.from(body);
@@ -400,7 +395,6 @@ export function createApp({
     res.on('error', drop);
   }
 
-  // ---- server-rendered first paint ----------------------------------------
   // The Today headline, sub-line and stat cards are rendered into the initial
   // HTML from the resolved context, so the LCP text is not gated on the client
   // fetching /api/state. The client re-renders the same markup on load and on
@@ -473,7 +467,6 @@ export function createApp({
     res.end(req.method === 'HEAD' ? undefined : out);
   }
 
-  // ---- routes -------------------------------------------------------------
   // Writes to the REAL engine (/api/gate, /api/hook) require owner auth: a
   // public URL must not let anonymous visitors append to the owner's audit log,
   // queue or ledger. Worker agents authenticate with a Bearer token. Reads
