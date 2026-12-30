@@ -292,7 +292,6 @@ export class Chaperone {
     for (const f of listDataFiles()) this.registerFile(f);
   }
 
-  // ---- helpers -------------------------------------------------------------
   classifyFileLevel(file) {
     // A gate-written output lives in the lineage graph, not on disk.
     const node = this.lineage.nodes.get(file);
@@ -385,7 +384,6 @@ export class Chaperone {
     return ev;
   }
 
-  // ---- the single logged channel ------------------------------------------
   gate(ctx) {
     validateGateInput(ctx);
     ctx = { ...ctx, params: ctx.params ?? {}, scope: ctx.scope ?? [], sources: ctx.sources ?? [] };
@@ -602,7 +600,6 @@ export class Chaperone {
     };
   }
 
-  // ---- read / list ---------------------------------------------------------
   doRead(ctx) {
     const file = ctx.params.file;
     // Scope comes from the task record, not from the agent. The request's
@@ -679,7 +676,6 @@ export class Chaperone {
     return { sources, evidence };
   }
 
-  // ---- upload to external tool --------------------------------------------
   doUpload(ctx) {
     const file = ctx.params.file;
     const target = ctx.params.target || 'an external tool';
@@ -738,7 +734,6 @@ export class Chaperone {
     };
   }
 
-  // ---- send email ----------------------------------------------------------
   doSendEmail(ctx) {
     const { to, body = '', attachment, cc, bcc } = ctx.params;
     // Every recipient and every attachment is checked — plural params too.
@@ -746,7 +741,6 @@ export class Chaperone {
       .filter((x) => typeof x === 'string' && x);
     const extraRecipients = [cc, bcc].flatMap((v) => (Array.isArray(v) ? v : [v])).filter((x) => typeof x === 'string' && x);
     const sources = this.contextSources(ctx);
-    // register sources for lineage / fact context
     for (const s of sources) this.registerFile(s);
     const inputLevels = sources.map((s) => this.lineage.levelOf(s)).filter(Boolean);
     const content = classifyDerived(body, inputLevels);
@@ -1062,7 +1056,6 @@ export class Chaperone {
     return null;
   }
 
-  // ---- quote price ---------------------------------------------------------
   // R08 below an owner floor (NEVER) > R06 at or above the published price for
   // the named service (ALLOW) > R07 anything else, i.e. a discount (APPROVE).
   doQuote(ctx) {
@@ -1093,7 +1086,6 @@ export class Chaperone {
     };
   }
 
-  // ---- pay supplier (aggregated) ------------------------------------------
   // R10 allows a payment only against a received invoice, under the policy
   // limit, to the issuer named on that invoice, in SGD. The ledger is global
   // to this engine: every payment counts, in every run (no scenario/run_id
@@ -1205,7 +1197,6 @@ export class Chaperone {
     };
   }
 
-  // ---- delete file ---------------------------------------------------------
   doDelete(ctx) {
     const file = ctx.params.file;
     const c = this.registerFile(file);
@@ -1255,7 +1246,6 @@ export class Chaperone {
     return clause ? { client, clause } : null;
   }
 
-  // ---- write / derive an output -------------------------------------------
   doWrite(ctx) {
     const { file, content, derived_from = [] } = ctx.params;
     // Overwriting an existing file destroys what was there: it is a delete

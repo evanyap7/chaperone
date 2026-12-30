@@ -86,7 +86,6 @@ test('F1: the Today headline is server-rendered from real data (LCP not gated on
     assert.match(lead, /need your yes/);
     assert.ok(lead.includes(money.toLocaleString('en-SG')), `headline carries the real total ${money}`);
   }
-  // Stat cards are pre-rendered too.
   assert.match(html, /id="statrow"[^>]*><div class="stat/);
 });
 

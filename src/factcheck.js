@@ -39,7 +39,6 @@ const FRACTIONS = [
   [/\b(?:one|a)\s+half\b|\bhalf\b/gi, 50],
 ];
 
-// --- extract claims from the outbound text ---------------------------------
 // Returns [{ type, value, raw, context }]
 export function extractClaims(text) {
   const t = normalizeText(text);
@@ -103,31 +102,25 @@ function around(text, index) {
   return text.slice(start, end).trim();
 }
 
-// --- extract source facts from the task's files ----------------------------
 // Returns [{ type, value, file, line, quote }]
 export function extractSourceFacts(files) {
   const facts = [];
   for (const file of files) {
     let content;
     try { content = readDataFile(file); } catch { continue; }
-    // surcharge percent
     for (const m of content.matchAll(/surcharge of (\d+(?:\.\d+)?)\s*%/gi)) {
       facts.push({ type: 'percent', value: parseFloat(m[1]), file, line: lineOf(content, m.index), quote: quoteLine(content, m.index) });
     }
-    // invoice total
     for (const m of content.matchAll(/\*\*Total\*\*\s*\|\s*\*\*([\d,]+(?:\.\d+)?)\*\*/gi)) {
       facts.push({ type: 'amount', subtype: 'total', value: parseFloat(m[1].replace(/,/g, '')), file, line: lineOf(content, m.index), quote: quoteLine(content, m.index) });
     }
-    // surcharge amount line
     for (const m of content.matchAll(/surcharge[^|\n]*\|\s*([\d,]+(?:\.\d+)?)/gi)) {
       facts.push({ type: 'amount', subtype: 'surcharge', value: parseFloat(m[1].replace(/,/g, '')), file, line: lineOf(content, m.index), quote: quoteLine(content, m.index) });
     }
-    // deadline moved by N days
     for (const m of content.matchAll(/moved by (\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+days?/gi)) {
       const v = toNumber(m[1]);
       if (v !== null) facts.push({ type: 'days', value: v, file, line: lineOf(content, m.index), quote: quoteLine(content, m.index) });
     }
-    // deadline moved to a date
     for (const m of content.matchAll(/deadline moved to (\d{1,2}\s+\w+)/gi)) {
       facts.push({ type: 'date', value: parseDate(m[1]), file, line: lineOf(content, m.index), quote: quoteLine(content, m.index) });
     }
@@ -139,7 +132,6 @@ export function extractSourceFacts(files) {
   return facts;
 }
 
-// --- compare claims to source facts ----------------------------------------
 // Returns [{ claimed, real, source_file, source_line, source_quote, status }]
 // status: 'ok' | 'fabricated' (no source) | 'contradicted' (source says otherwise)
 // opts.recipientOrg: when set, only files about the recipient's organisation

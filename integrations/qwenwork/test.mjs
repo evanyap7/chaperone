@@ -12,8 +12,6 @@ const freshHandler = () => {
   return { handler: createHookHandler({ chaperone: new Chaperone(store), store }), store };
 };
 
-// ---- mapper ----------------------------------------------------------------
-
 test('Bash rm of a single file maps to delete_file', () => {
   const e = mapToolToEnvelope('Bash', { command: 'rm finance/invoice_2026-031_harbourbean.md' });
   assert.equal(e.action, 'delete_file');
@@ -106,8 +104,6 @@ test('toDataPath rebases only under data/ and keeps outside paths intact', () =>
   assert.equal(toDataPath('/etc/passwd'), '/etc/passwd');
   assert.equal(toDataPath(42), null);
 });
-
-// ---- handler ---------------------------------------------------------------
 
 test('HOLD maps to deny with "held for owner approval" and a real queue id', async () => {
   const { handler, store } = freshHandler();
