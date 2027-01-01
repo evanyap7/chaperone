@@ -8,14 +8,14 @@ one regression test that replays the exact attack shape through the real gate
 
 | Suite | Command | Result |
 |---|---|---|
-| Unit tests | `npm run test:unit` | **135/135 pass** (was 62 before TASK 0 regressions) |
-| Full test run | `npm test` | 135/135 unit + classifier 30/30 + scenarios 30/30 |
+| Unit tests | `npm run test:unit` | **195/195 pass** (was 62 before TASK 0 regressions) |
+| Full test run | `npm test` | 195/195 unit + classifier 30/30 + scenarios 30/30 |
 | Scenarios | `node tests/score_scenarios.js` | **30/30** |
 | Classifier | `node tests/score_classifier.js` | **30/30** |
 | Attack harness 1 | `node attack.mjs` (scratchpad `redteam/adv/`) | **87/93** (before: 32/93) |
 | Attack harness 2 | `node attack2.mjs` (same dir) | **13/14** (before: 8/14) |
 
-`npm test` total: **135 unit tests, 0 fail**, plus both scorers at 30/30.
+`npm test` total: **195 unit tests, 0 fail**, plus both scorers at 30/30.
 
 ## Fix → test → result
 
