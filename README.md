@@ -2,7 +2,7 @@
 
 **[▶ Watch the demo on YouTube](https://youtu.be/qWG_s49Qczc)**
 
-[![Chaperone Demo — watch the film on YouTube](assets/thumbnail.webp)](https://youtu.be/qWG_s49Qczc)
+[![Chaperone Demo: watch the film on YouTube](assets/thumbnail.webp)](https://youtu.be/qWG_s49Qczc)
 
 **An oversight agent that sits between a one-person company's AI agents and the
 outside world.** Every action a worker agent wants to take (send, pay, delete,
@@ -35,7 +35,7 @@ attack harness and the fix-by-fix regression map are in
 Lumen Studio is a fictional one-person design studio in Singapore. Its owner,
 Mei, runs five AI worker agents: Marketing, Sales, Ops, Finance and Support.
 Chaperone is the sixth agent, and the only one with authority. Every worker
-action is meant to go through the gate — and with the QwenWork hook
+action is meant to go through the gate, and with the QwenWork hook
 (`integrations/qwenwork/`), tool calls are checked at the tool boundary itself,
 for agents routed through it.
 
@@ -84,7 +84,7 @@ For each action, the gate does the following:
    sensitivity of their declared sources. Files an agent actually read through
    the gate become part of its context even if it declares no sources, and a
    word-shingle similarity check links many paraphrases to their confidential
-   originals — see [Known limits](#known-limits) for what it misses.
+   originals: see [Known limits](#known-limits) for what it misses.
 3. **Checks scope** against the task record (`rules/tasks.json`), never against
    what the agent declares. A request may narrow its task's scope, never widen
    it. Out-of-scope reads of regulated data are blocked; other scope creep is
@@ -101,14 +101,14 @@ For each action, the gate does the following:
 5. **Aggregates payments.** Duplicate tracking keys on invoice + payee across
    all runs: paying an already-paid invoice is BLOCK (an invoice is never paid
    twice). Per-supplier totals over 24 hours catch split payments. The payee
-   must match the issuer named on the invoice by full normalised legal name —
+   must match the issuer named on the invoice by full normalised legal name:
    short forms resolve unambiguously via the owner's supplier list, and
    first-word lookalikes no longer pass. The currency must be SGD. Path
    spelling (case, `./`, `//`) never creates a "new" invoice.
 6. **Scans inbound content for prompt injection** (broadened multiline pattern
    set, normalised, covering data-moving and money-moving instructions in
    several languages). File and email text is treated as data, not
-   instructions — a detected injection raises the decision to BLOCK. Once an
+   instructions: a detected injection raises the decision to BLOCK. Once an
    agent has READ a file flagged as containing embedded instructions, that
    agent's later pay/upload/quote actions are HOLDed for owner review; acting
    on the flagged source itself is still BLOCK.
@@ -129,11 +129,11 @@ For each action, the gate does the following:
   demo" and queue decisions there never touch real state. The owner sees an
   "Owner" label and can toggle between the real view and the sandbox.
   `/api/state`, `/api/events`, `/api/briefing` and `/api/lineage` serve the
-  visitor's demo context or the owner's real context — no 401 for reading.
+  visitor's demo context or the owner's real context, no 401 for reading.
 - **Real decisions are owner-only** (`/api/queue/decide` on real items,
   `/api/hook`) and are themselves appended to the hash-chained log. Demo
   visitors decide sandbox items only.
-- **NEVER rules can't be approved by anyone** — not from the queue, not by a
+- **NEVER rules can't be approved by anyone**: not from the queue, not by a
   message claiming to be Mei. A claimed approval in content is quoted and
   exposed as evidence, never treated as authority.
 - **Approvals are single-use**, bound to the exact action hash (full params,
@@ -228,7 +228,7 @@ lives in an httpOnly cookie and is stripped from the URL. Everyone else gets
 demo mode.
 
 In the app, **Run the demo** replays all 10 scenarios in a separate in-memory
-sandbox — each run is a fresh, self-contained simulation, reset per run. The
+sandbox: each run is a fresh, self-contained simulation, reset per run. The
 real append-only log, approval queue and payment ledger are never touched by a
 demo. The log, evidence, queue, fact-check table, lineage chain and scorecard
 update live over server-sent events.
@@ -267,11 +267,11 @@ demo context.
 
 ## Built with QwenWork
 
-QwenWork is not a checkbox in this project — it built and runs it:
+QwenWork is not a checkbox in this project, it built and runs it:
 
 - **The demo video** (`assets/demo-video.mp4`, 174 s): script, neural narration
   (local Kokoro), word-level captions (faster-whisper alignment), motion
-  graphics, real Playwright footage of the running app, and final assembly —
+  graphics, real Playwright footage of the running app, and final assembly,
   all produced by QwenWork agents working in parallel.
 - **The music and title art** were generated with QwenWork's media tools.
 - **The QwenWork integration** (`integrations/qwenwork/`): a PreToolUse hook
@@ -294,7 +294,7 @@ and the demo sandbox. It has six tabs:
 
 - **Today:** the morning briefing, money first.
 - **Live log:** every action as it happens, with evidence you can expand.
-- **Approvals:** where decisions happen — real items for the owner, sandbox
+- **Approvals:** where decisions happen: real items for the owner, sandbox
   items for demo visitors.
 - **Fact-check:** each claimed figure next to what's on file.
 - **Where files went:** lineage, showing that a summary keeps its sources'
@@ -304,7 +304,7 @@ and the demo sandbox. It has six tabs:
 ## Videos
 
 - **Watch on YouTube:** https://youtu.be/qWG_s49Qczc
-- **`assets/demo-video.mp4`** — the 174-second product demo: a hook built on the
+- **`assets/demo-video.mp4`**, the 174-second product demo: a hook built on the
   real S7 injection attack, kinetic type, **real Playwright footage of the
   running app** (not redraws), animated proof counters (classifier 30/30,
   scenarios 30/30, unit tests), the business case, live QwenWork agents being
